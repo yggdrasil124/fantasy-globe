@@ -1,0 +1,9 @@
+{
+  "id": "fantasy-globe",
+  "name": "Fantasy Globe",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.0",
+  "description": "Offline 3D globe for fantasy worlds, with map layers, timeline, and pins linked to Markdown notes.",
+  "author": "yggdrasil124",
+  "isDesktopOnly": false
+}
