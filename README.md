@@ -6,11 +6,11 @@ Offline 3D fantasy world globe for **Obsidian**, with map layers, a timeline, an
 
 Fantasy Globe gives worldbuilders a spatial, visual way to work inside Obsidian. Instead of keeping maps, places, routes, and eras scattered across notes, you can view your world on an interactive 3D globe, attach pins to Markdown notes, draw borders/routes/arcs, and scrub a timeline — all offline, with your vault as the source of truth.
 
-## Screenshot
+## Screenshots
 
-> Add a screenshot at `assets/screenshot.png` (Obsidian globe view) and it will render here.
+![Fantasy Globe - globe view](assets/screenshot-1.png)
 
-![Fantasy Globe screenshot](assets/screenshot.png)
+![Fantasy Globe - pins and layers](assets/screenshot-2.png)
 
 ## Features
 
