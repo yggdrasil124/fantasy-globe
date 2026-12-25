@@ -2,6 +2,16 @@
 
 Offline 3D fantasy world globe for **Obsidian**, with map layers, a timeline, and pins linked to Markdown notes.
 
+## Purpose
+
+Fantasy Globe gives worldbuilders a spatial, visual way to work inside Obsidian. Instead of keeping maps, places, routes, and eras scattered across notes, you can view your world on an interactive 3D globe, attach pins to Markdown notes, draw borders/routes/arcs, and scrub a timeline — all offline, with your vault as the source of truth.
+
+## Screenshot
+
+> Add a screenshot at `assets/screenshot.png` (Obsidian globe view) and it will render here.
+
+![Fantasy Globe screenshot](assets/screenshot.png)
+
 ## Features
 
 - Three.js 3D globe rendered inside Obsidian (desktop and mobile)
@@ -15,7 +25,25 @@ Offline 3D fantasy world globe for **Obsidian**, with map layers, a timeline, an
 - Obsidian 1.5.0+
 - Node.js (for building from source)
 
-## Install (from source)
+## Install
+
+### From Obsidian Community Plugins (submission / listing)
+
+This repo is prepared for Obsidian community-plugin listing (has `manifest.json`, `versions.json`, and a GitHub release with `main.js`, `manifest.json`, `styles.css`).
+
+To submit it to the official directory (origin: Obsidian releases repo): fork `obsidianmd/obsidian-releases`, add an entry to `community-plugins.json`:
+```json
+{ "id": "fantasy-globe", "name": "Fantasy Globe", "author": "yggdrasil124", "description": "Offline 3D globe for fantasy worlds, with map layers, timeline, and pins linked to Markdown notes.", "repo": "yggdrasil124/fantasy-globe" }
+```
+then open a PR. After approval: Settings → Community plugins → Browse → **Fantasy Globe** → Install → Enable.
+
+### From GitHub release (manual)
+
+1. Download `main.js`, `manifest.json`, `styles.css` from the latest GitHub Release.
+2. Put them in `<your-vault>/.obsidian/plugins/fantasy-globe/`.
+3. Reload Obsidian and enable **Fantasy Globe**.
+
+### From source (manual / “origin”)
 
 ```bash
 git clone https://github.com/yggdrasil124/fantasy-globe.git
@@ -24,14 +52,13 @@ npm install
 npm run build
 ```
 
-Then deploy the built plugin (`main.js`, `manifest.json`, `styles.css`) into `<vault>/.obsidian/plugins/fantasy-globe/`:
+Copy `main.js`, `manifest.json`, and `styles.css` into `<your-vault>/.obsidian/plugins/fantasy-globe/` (or run `OBSIDIAN_VAULT="/path/to/vault" node deploy.mjs`), then enable the plugin.
 
-```bash
-node deploy.mjs
-# or set OBSIDIAN_VAULT=/path/to/your/vault
-```
+### From GitHub with BRAT
 
-Reload Obsidian and enable **Fantasy Globe** in Settings → Community plugins.
+1. Install the **BRAT** community plugin.
+2. Add beta plugin: `yggdrasil124/fantasy-globe`.
+3. Enable **Fantasy Globe** in Community plugins.
 
 ## Development
 
