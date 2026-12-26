@@ -1677,3 +1677,21 @@ body.is-mobile .fg-stage:has(.fg-sidebar.is-open) .fg-fab { display: none; }
 .fg-dir-step-name { font-size: 13px; }
 .fg-dir-size { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }
 .fg-dir-size input { width: 96px; }
+
+/* ==== labels: no box, no blur, text halo only ==== */
+.fg-labels .fg-pin-label, .fg-labels .fg-region-label { background: none !important; border: 0 !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; border-radius: 0; padding: 0; }
+.fg-labels .fg-pin-label:not(.is-settlement) { color: #fff; font-weight: 500; text-shadow: 0 0 2px #000, 0 0 3px #000, 0 0 6px rgba(0,0,0,.7), 0 1px 2px #000; }
+.fg-labels.look-political .fg-pin-label:not(.is-settlement) { color: #2b2b2b; text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 0 6px rgba(255,255,255,.9); }
+.fantasy-globe-view.fg-gm .fg-labels .fg-pin-label { color: #202124; text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 0 6px rgba(255,255,255,.9); }
+.fg-labels .fg-region-label:not(.fg-map-label):not(.fg-zone-label) { color: #fff; text-shadow: 0 0 2px #000, 0 0 3px #000, 0 0 6px rgba(0,0,0,.7); }
+
+/* ==== Map look (flat road-map style) ==== */
+.fg-gm-thumb.t-map { background: radial-gradient(circle at 72% 70%, #aad3df 0 24%, transparent 25%), linear-gradient(135deg, #f2efe9, #ece8df); position: relative; }
+.fg-gm-thumb.t-map::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 40%, #ffc94d 41%, #ffc94d 45%, transparent 46%), linear-gradient(20deg, transparent 60%, #fff 61%, #fff 64%, transparent 65%); }
+.fg-labels.look-map .fg-map-label { color: #5f6368; font-family: Roboto, "Segoe UI", system-ui, sans-serif; font-weight: 500; text-transform: uppercase; text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 0 6px rgba(255,255,255,.95); }
+.fg-labels.look-map .fg-map-label.d2 { text-transform: none; font-weight: 400; }
+.fg-labels.look-map .fg-pin-label, .fg-labels.look-map .fg-pin-label.is-settlement { color: #202124; text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 0 6px rgba(255,255,255,.95); }
+.fg-labels.look-map .fg-road-label { color: #3c4043; text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 0 5px #fff; }
+.fg-labels.look-map .fg-road-label.cls-river { color: #1a73e8; }
+.fg-labels.look-map .fg-zone-label { text-shadow: 0 0 3px #fff, 0 0 6px #fff; }
+.fg-labels.look-map .fg-region-label.fg-map-label.is-political { color: #5f6368; text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 0 6px rgba(255,255,255,.95); }

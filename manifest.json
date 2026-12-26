@@ -2,7 +2,7 @@
   "id": "fantasy-globe",
   "name": "Fantasy Globe",
   "version": "0.7.1",
-  "minAppVersion": "1.5.0",
+  "minAppVersion": "1.7.2",
   "description": "Offline 3D globe for fantasy worlds, with map layers, timeline, and pins linked to Markdown notes. Brain-dump capture, import & organize, and phone-friendly controls for sporadic worldbuilding.",
   "author": "yggdrasil124",
   "isDesktopOnly": false
