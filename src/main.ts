@@ -114,7 +114,6 @@ export default class FantasyGlobePlugin extends Plugin {
 
   onunload(): void {
     window.clearTimeout(this.refreshTimer);
-    this.app.workspace.detachLeavesOfType(VIEW_TYPE);
   }
 
   async loadSettings(): Promise<void> {
@@ -138,8 +137,14 @@ export default class FantasyGlobePlugin extends Plugin {
     let borders: import("./types").GlobeBorder[] = [];
     try {
       const raw = await this.app.vault.adapter.read(layout.dataPath);
-      const data = JSON.parse(raw);
-      if (Array.isArray(data?.borders)) borders = data.borders;
+      const data: unknown = JSON.parse(raw);
+      if (
+        data &&
+        typeof data === "object" &&
+        Array.isArray((data as { borders?: unknown }).borders)
+      ) {
+        borders = (data as { borders: import("./types").GlobeBorder[] }).borders;
+      }
     } catch {}
     new TriageModal(this.app, { folder, pinTag: this.settings.pinTag, borders, pinNotes }).open();
   }

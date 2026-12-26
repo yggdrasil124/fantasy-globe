@@ -91,7 +91,7 @@ export class BorderLayer {
       return;
     }
     for (const entry of this.labels.values()) {
-      entry.label.style.display = "none";
+      entry.label.setCssStyles({ display: "none" });
     }
   }
 
@@ -112,17 +112,19 @@ export class BorderLayer {
         Math.abs(this.projected.x) > 1.1 ||
         Math.abs(this.projected.y) > 1.1
       ) {
-        entry.label.style.display = "none";
+        entry.label.setCssStyles({ display: "none" });
         continue;
       }
 
-      entry.label.style.display = "";
-      entry.label.style.transform = `translate(-50%, -50%) translate(${(
-        (this.projected.x * 0.5 + 0.5) *
-        width
-      ).toFixed(1)}px, ${((-this.projected.y * 0.5 + 0.5) * height).toFixed(
-        1,
-      )}px)`;
+      entry.label.setCssStyles({
+        display: "",
+        transform: `translate(-50%, -50%) translate(${(
+          (this.projected.x * 0.5 + 0.5) *
+          width
+        ).toFixed(1)}px, ${((-this.projected.y * 0.5 + 0.5) * height).toFixed(
+          1,
+        )}px)`,
+      });
     }
   }
 
@@ -145,11 +147,9 @@ export class BorderLayer {
         if (fill) this.savedGroup.add(fill);
       }
 
-      const label = document.createElement("div");
-      label.className = "fg-region-label";
-      label.textContent = border.name;
-      label.style.display = "none";
-      this.labelsEl.appendChild(label);
+      const label = this.labelsEl.createDiv({ cls: "fg-region-label" });
+      label.setText(border.name);
+      label.setCssStyles({ display: "none" });
       this.labels.set(border.id, {
         label,
         center: centroidFor(border.points),
@@ -392,12 +392,15 @@ function disposeChildren(
       child instanceof THREE.Mesh ||
       child instanceof THREE.Points
     ) {
-      child.geometry.dispose();
-      geometries.delete(child.geometry);
-      const material = child.material;
-      for (const entry of Array.isArray(material) ? material : [material]) {
-        entry.dispose();
-        materials.delete(entry);
+      const disposable: THREE.Line | THREE.Mesh | THREE.Points = child;
+      const geometry: THREE.BufferGeometry = disposable.geometry;
+      geometry.dispose();
+      geometries.delete(geometry);
+      const assigned = disposable.material;
+      const list: THREE.Material[] = Array.isArray(assigned) ? assigned : [assigned];
+      for (const material of list) {
+        material.dispose();
+        materials.delete(material);
       }
     }
     child.removeFromParent();

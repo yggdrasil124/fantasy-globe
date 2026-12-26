@@ -103,8 +103,8 @@ export class TriageModal extends Modal {
       return;
     }
     const fm = (this.app.metadataCache.getFileCache(this.current)?.frontmatter ?? {}) as Record<string, unknown>;
-    this.metaEl.createEl("div", { cls: "fg-triage-title", text: this.current.basename });
-    this.metaEl.createEl("div", { cls: "fg-triage-frontmatter", text: `wb_kind: ${String(fm.wb_kind ?? "—")} · status: ${String(fm.status ?? "—")} · region: ${String(fm.region ?? fm.linked_pin ?? "—")}` });
+    this.metaEl.createDiv({ cls: "fg-triage-title", text: this.current.basename });
+    this.metaEl.createDiv({ cls: "fg-triage-frontmatter", text: `wb_kind: ${String(fm.wb_kind ?? "—")} · status: ${String(fm.status ?? "—")} · region: ${String(fm.region ?? fm.linked_pin ?? "—")}` });
     void this.loadPreview(this.current);
   }
 

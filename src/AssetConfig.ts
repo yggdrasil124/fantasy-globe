@@ -204,7 +204,7 @@ type StarterMapKind =
 function renderStarterMap(kind: StarterMapKind, label: string): Promise<Blob> {
   const width = 1024;
   const height = 512;
-  const canvas = document.createElement("canvas");
+  const canvas = createEl("canvas");
   canvas.width = width;
   canvas.height = height;
   const context = canvas.getContext("2d");

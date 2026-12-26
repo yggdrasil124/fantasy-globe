@@ -31,14 +31,14 @@ export class FantasyGlobeSettingTab extends PluginSettingTab {
     containerEl.empty();
     containerEl.addClass("fg-settings");
 
-    containerEl.createEl("h2", { text: "Fantasy Globe" });
+    new Setting(containerEl).setName("Fantasy Globe").setHeading();
     containerEl.createEl("p", {
       cls: "fg-settings-description",
       text:
         "Choose a world folder. Each world keeps its map layers in an assets folder and its pins in a worldbuilding folder.",
     });
 
-    containerEl.createEl("h3", { text: "World" });
+    new Setting(containerEl).setName("World").setHeading();
 
     new Setting(containerEl)
       .setName("World root")
@@ -299,7 +299,7 @@ export class FantasyGlobeSettingTab extends PluginSettingTab {
           }),
       );
 
-    containerEl.createEl("h3", { text: "Fallback timeline" });
+    new Setting(containerEl).setName("Fallback timeline").setHeading();
     containerEl.createEl("p", {
       cls: "fg-settings-description",
       text:

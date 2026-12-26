@@ -103,7 +103,7 @@ export class SceneManager {
     this.renderer.setClearColor(new THREE.Color(settings.background), 1);
     this.canvas = this.renderer.domElement;
     this.canvas.className = "fg-canvas";
-    this.canvas.style.touchAction = "none";
+    this.canvas.setCssStyles({ touchAction: "none" });
     container.appendChild(this.canvas);
 
     this.scene.background = new THREE.Color(settings.background);

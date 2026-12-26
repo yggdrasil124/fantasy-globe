@@ -577,13 +577,13 @@ export class GlobeView extends ItemView {
 
     if (def.kind === "ramp" && def.stops?.length) {
       const gradient = card.createDiv({ cls: "fg-legend-gradient" });
-      gradient.style.background = this.legendGradient(def);
+      gradient.setCssStyles({ background: this.legendGradient(def) });
       if (def.marks?.length) {
         const marks = card.createDiv({ cls: "fg-legend-marks" });
         for (const [value, text] of def.marks) {
           const pct = this.legendPercent(def, value);
           const mark = marks.createSpan({ cls: "fg-legend-mark", text });
-          mark.style.left = `${pct}%`;
+          mark.setCssStyles({ left: `${pct}%` });
           if (pct <= 6) mark.classList.add("is-start");
           else if (pct >= 94) mark.classList.add("is-end");
         }
@@ -593,7 +593,7 @@ export class GlobeView extends ItemView {
       for (const item of def.items) {
         const row = grid.createDiv({ cls: "fg-legend-swatch" });
         const chip = row.createSpan({ cls: "fg-legend-chip" });
-        chip.style.background = this.rgbCss(item.color);
+        chip.setCssStyles({ background: this.rgbCss(item.color) });
         row.createSpan({ cls: "fg-legend-swatch-label", text: item.label });
         row.title = item.note ? `${item.label} — ${item.note}` : item.label;
       }
@@ -660,20 +660,22 @@ export class GlobeView extends ItemView {
 
   private paintLegendChip(chip: HTMLElement, def: LegendDef): void {
     if (def.kind === "ramp" && def.stops?.length) {
-      chip.style.background = this.legendGradient(def);
+      chip.setCssStyles({ background: this.legendGradient(def) });
       return;
     }
     if (def.kind === "swatches" && def.items?.length) {
       const colors = def.items
         .slice(0, 4)
         .map((item) => this.rgbCss(item.color));
-      chip.style.background =
-        colors.length === 1
-          ? colors[0]
-          : `linear-gradient(to right, ${colors.join(", ")})`;
+      chip.setCssStyles({
+        background:
+          colors.length === 1
+            ? colors[0]
+            : `linear-gradient(to right, ${colors.join(", ")})`,
+      });
       return;
     }
-    chip.style.background = "var(--background-modifier-border)";
+    chip.setCssStyles({ background: "var(--background-modifier-border)" });
   }
 
   private legendGradient(def: LegendDef): string {
@@ -1123,7 +1125,8 @@ export class GlobeView extends ItemView {
           const row = parent.createDiv({ cls: "fg-edit-row" });
           const label = row.createDiv({ cls: "fg-edit-label" });
           label.createSpan({ text: n.title });
-          const used = (n as any).usedBy || (n.links?.length ? "" : "");
+          const used =
+            (n as { usedBy?: string }).usedBy || (n.links?.length ? "" : "");
           const fm = this.app.metadataCache.getFileCache(n.file)?.frontmatter as Record<string, unknown> | undefined;
           const available = fm?.available !== false;
           const usedBy = typeof fm?.used_by === "string" ? fm.used_by : "";
@@ -1169,7 +1172,7 @@ export class GlobeView extends ItemView {
         cb.checked = this.activeArcs.has(arc);
         cb.addEventListener("change", () => { if (cb.checked) this.activeArcs.add(arc); else this.activeArcs.delete(arc); this.refreshArcs(); });
         const dot = row.createSpan({ cls: "fg-arc-dot" });
-        dot.style.background = colors.get(arc) ?? "#f4c95d";
+        dot.setCssStyles({ background: colors.get(arc) ?? "#f4c95d" });
         row.createSpan({ cls: "fg-layer-label", text: arc });
       }
     }
@@ -1268,7 +1271,7 @@ export class GlobeView extends ItemView {
   private renderDossier(parent: HTMLElement, target: DossierTarget): void {
     const box = parent.createDiv({ cls: "fg-dossier" });
     const head = box.createDiv({ cls: "fg-dossier-head" });
-    head.createEl("div", { cls: "fg-dossier-title", text: target.name });
+    head.createDiv({ cls: "fg-dossier-title", text: target.name });
     this.actionButton(head, "Close", "x", true, () => { this.dossierTarget = null; this.renderPanel(); });
 
     const tabs = box.createDiv({ cls: "fg-tool-row" });
@@ -1744,8 +1747,10 @@ export class GlobeView extends ItemView {
     if (pin.links.length) {
       this.tooltipEl.createDiv({ cls: "fg-tooltip-meta", text: `Links: ${pin.links.slice(0, 4).join(", ")}${pin.links.length > 4 ? "…" : ""}` });
     }
-    this.tooltipEl.style.left = `${x - rect.left + 16}px`;
-    this.tooltipEl.style.top = `${y - rect.top + 16}px`;
+    this.tooltipEl.setCssStyles({
+      left: `${x - rect.left + 16}px`,
+      top: `${y - rect.top + 16}px`,
+    });
     this.tooltipEl.classList.remove("is-hidden");
   }
 

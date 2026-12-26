@@ -48,7 +48,7 @@ export class PinLayer {
       return;
     }
     for (const marker of this.markers.values()) {
-      marker.label.style.display = "none";
+      marker.label.setCssStyles({ display: "none" });
     }
   }
 
@@ -66,7 +66,7 @@ export class PinLayer {
 
     for (const marker of this.markers.values()) {
       if (!marker.visible) {
-        marker.label.style.display = "none";
+        marker.label.setCssStyles({ display: "none" });
         continue;
       }
 
@@ -80,17 +80,19 @@ export class PinLayer {
         Math.abs(this.projected.x) > 1.2 ||
         Math.abs(this.projected.y) > 1.2
       ) {
-        marker.label.style.display = "none";
+        marker.label.setCssStyles({ display: "none" });
         continue;
       }
 
-      marker.label.style.display = "";
-      marker.label.style.transform = `translate(-50%, -145%) translate(${(
-        (this.projected.x * 0.5 + 0.5) *
-        width
-      ).toFixed(1)}px, ${((-this.projected.y * 0.5 + 0.5) * height).toFixed(
-        1,
-      )}px)`;
+      marker.label.setCssStyles({
+        display: "",
+        transform: `translate(-50%, -145%) translate(${(
+          (this.projected.x * 0.5 + 0.5) *
+          width
+        ).toFixed(1)}px, ${((-this.projected.y * 0.5 + 0.5) * height).toFixed(
+          1,
+        )}px)`,
+      });
     }
   }
 
@@ -163,11 +165,9 @@ export class PinLayer {
     sprite.userData.pin = pin;
     this.globeGroup.add(sprite);
 
-    const label = document.createElement("div");
-    label.className = "fg-pin-label";
-    label.textContent = pin.title;
-    label.style.display = "none";
-    this.labelsEl.appendChild(label);
+    const label = this.labelsEl.createDiv({ cls: "fg-pin-label" });
+    label.setText(pin.title);
+    label.setCssStyles({ display: "none" });
 
     this.markers.set(pin.id, {
       pin,
@@ -197,7 +197,7 @@ export class PinLayer {
   }
 
   private textureFor(type: string, color: string): THREE.CanvasTexture {
-    const canvas = document.createElement("canvas");
+    const canvas = createEl("canvas");
     canvas.width = 128;
     canvas.height = 128;
     const ctx = canvas.getContext("2d");
