@@ -5,7 +5,6 @@ import { vector3ToLatLon, type LatLon } from "./geo";
 import { TextureLoader } from "./TextureLoader";
 import type {
   FantasyGlobeSettings,
-  LayerDefinition,
   LoadedLayer,
   WorldConfig,
 } from "./types";
@@ -196,7 +195,7 @@ export class SceneManager {
     if (this.running) return;
     this.running = true;
     this.lastFrame = performance.now();
-    this.animationFrame = requestAnimationFrame(this.animate);
+    this.animationFrame = window.requestAnimationFrame(this.animate);
   }
 
   stop(): void {
@@ -609,7 +608,7 @@ export class SceneManager {
 
   private animate = (): void => {
     if (!this.running) return;
-    this.animationFrame = requestAnimationFrame(this.animate);
+    this.animationFrame = window.requestAnimationFrame(this.animate);
     const now = performance.now();
     const delta = Math.min(0.05, (now - this.lastFrame) / 1000);
     this.lastFrame = now;

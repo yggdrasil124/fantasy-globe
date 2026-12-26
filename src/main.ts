@@ -145,7 +145,9 @@ export default class FantasyGlobePlugin extends Plugin {
       ) {
         borders = (data as { borders: import("./types").GlobeBorder[] }).borders;
       }
-    } catch {}
+    } catch {
+      // No globe-data.json yet; keep empty borders.
+    }
     new TriageModal(this.app, { folder, pinTag: this.settings.pinTag, borders, pinNotes }).open();
   }
 

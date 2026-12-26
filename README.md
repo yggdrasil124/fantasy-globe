@@ -59,7 +59,8 @@ Copy `main.js`, `manifest.json`, and `styles.css` into `<your-vault>/.obsidian/p
 ## Releases / versions
 
 Each GitHub release tag matches the `version` in `manifest.json` and ships `main.js`, `manifest.json`, and `styles.css`:
-- `0.3.4` (current) — https://github.com/yggdrasil124/fantasy-globe/releases/tag/0.3.4
+- `0.3.5` (current) — https://github.com/yggdrasil124/fantasy-globe/releases/tag/0.3.5
+- `0.3.4` — https://github.com/yggdrasil124/fantasy-globe/releases/tag/0.3.4
 - `0.3.3` — https://github.com/yggdrasil124/fantasy-globe/releases/tag/0.3.3
 - `0.1.0` (initial) — https://github.com/yggdrasil124/fantasy-globe/releases/tag/0.1.0
 

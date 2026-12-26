@@ -31,7 +31,6 @@ export class FantasyGlobeSettingTab extends PluginSettingTab {
     containerEl.empty();
     containerEl.addClass("fg-settings");
 
-    new Setting(containerEl).setName("Fantasy Globe").setHeading();
     containerEl.createEl("p", {
       cls: "fg-settings-description",
       text:

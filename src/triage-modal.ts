@@ -1,4 +1,4 @@
-import { App, Modal, Notice, Setting, TFile, normalizePath } from "obsidian";
+import { App, Modal, Notice, TFile, normalizePath } from "obsidian";
 import type { GlobeBorder } from "./types";
 
 export interface TriageContext {
@@ -116,14 +116,14 @@ export class TriageModal extends Modal {
 
   private async assignKind(kind: WbKind): Promise<void> {
     if (!this.current) return;
-    await this.app.fileManager.processFrontMatter(this.current, (fm) => { fm.wb_kind = kind.toLowerCase(); });
+    await this.app.fileManager.processFrontMatter(this.current, (fm: Record<string, unknown>) => { fm.wb_kind = kind.toLowerCase(); });
     new Notice(`Kind: ${kind}`);
     this.render();
   }
 
   private async assignStatus(status: WbStatus): Promise<void> {
     if (!this.current) return;
-    await this.app.fileManager.processFrontMatter(this.current, (fm) => { fm.status = status.toLowerCase(); });
+    await this.app.fileManager.processFrontMatter(this.current, (fm: Record<string, unknown>) => { fm.status = status.toLowerCase(); });
     new Notice(`Status: ${status}`);
     this.render();
   }
@@ -132,7 +132,7 @@ export class TriageModal extends Modal {
     if (!this.current || !value) { new Notice("Pick a pin or region first."); return; }
     const [kind, ...rest] = value.split(":");
     const name = rest.join(":");
-    await this.app.fileManager.processFrontMatter(this.current, (fm) => {
+    await this.app.fileManager.processFrontMatter(this.current, (fm: Record<string, unknown>) => {
       if (kind === "region") fm.region = name;
       else fm.linked_pin = `[[${name}]]`;
     });
@@ -142,8 +142,8 @@ export class TriageModal extends Modal {
 
   private async addToGlobeQueue(): Promise<void> {
     if (!this.current) return;
-    await this.app.fileManager.processFrontMatter(this.current, (fm) => {
-      const tags = fm.tags;
+    await this.app.fileManager.processFrontMatter(this.current, (fm: Record<string, unknown>) => {
+      const tags: unknown = fm.tags;
       const arr = Array.isArray(tags) ? tags.map(String) : typeof tags === "string" ? tags.split(",").map((s) => s.trim()).filter(Boolean) : [];
       if (!arr.includes(this.ctx.pinTag)) arr.push(this.ctx.pinTag);
       fm.tags = arr;

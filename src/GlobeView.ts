@@ -2,7 +2,6 @@ import {
   ItemView,
   Notice,
   TFile,
-  normalizePath,
   setIcon,
   WorkspaceLeaf,
 } from "obsidian";
@@ -40,7 +39,6 @@ import {
   saveGlobeData,
 } from "./WorldData";
 import type {
-  FantasyGlobeSettings,
   GlobeBorder,
   GlobeData,
   GlobeTimelineEvent,
@@ -1125,8 +1123,6 @@ export class GlobeView extends ItemView {
           const row = parent.createDiv({ cls: "fg-edit-row" });
           const label = row.createDiv({ cls: "fg-edit-label" });
           label.createSpan({ text: n.title });
-          const used =
-            (n as { usedBy?: string }).usedBy || (n.links?.length ? "" : "");
           const fm = this.app.metadataCache.getFileCache(n.file)?.frontmatter as Record<string, unknown> | undefined;
           const available = fm?.available !== false;
           const usedBy = typeof fm?.used_by === "string" ? fm.used_by : "";

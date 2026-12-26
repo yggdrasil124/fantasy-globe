@@ -1,6 +1,5 @@
-import { App, Modal, Notice, Setting, TFile, normalizePath } from "obsidian";
+import { App, Modal, Setting, normalizePath } from "obsidian";
 import { parseYear } from "./geo";
-import { ensureVaultFolder } from "./AssetConfig";
 import { PIN_TYPES } from "./settings";
 
 export interface PinDraft {
