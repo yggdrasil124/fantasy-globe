@@ -4,18 +4,12 @@ Every GitHub release explains what changed in that update. Release tags match `m
 
 **Map resources credit (applies to every release):** all planet maps, climate/geology/food layers, colour ramps, hillshades, and heightmaps shown by the plugin come from **[World Orogen](https://orogen.studio/)** (World Orogen Studio, by Robert Aguilar, GPL-3.0; free to use including commercially, credit appreciated). See [From planet to globe](./docs/PLANET-TO-GLOBE.md) for the full creation → download → upload workflow.
 
-# Fantasy Globe 0.9.0 — 2026-12-27
+## 0.9.0 — 2026-12-27
 
-
-- Initial mirrored release from the installed Obsidian plugin.
-
-## Attachments
-
-- `main.js` — compiled plugin bundle
-- `manifest.json` — plugin manifest (`minAppVersion: 1.7.2`)
-- `styles.css` — plugin styles
-
-See [CHANGELOG.md](https://github.com/yggdrasil124/fantasy-globe/blob/master/CHANGELOG.md) for the full version history.
+- **Border editing tools**: `Merge shared borders` / `Merge shared edges` / `Merge with neighbours` (with `Every region draws its own full outline.` / `Keep both lines`), `Mark disputed stretch` (start/end tap flow), and `Erase` / `Tap a broken stretch to fix it`.
+- **Drawing & placement UX**: clearer prompts and controls (`Tap the map to drop points`, `Draw road`, `Drag a dot to move it`, `Point selected`, `Cancel start`, `Stop drawing`, `Resize panel`, `Options`).
+- **Bundle/style delta vs `0.7.3`**: `main.js` +19,207 bytes, `styles.css` +2,220 bytes; no removed UI labels detected.
+- **Manifest**: `version` `0.7.3` → `0.9.0`; published with `minAppVersion: 1.7.2` for `Workspace.revealLeaf`.
 
 ## 0.7.3 — 2026-12-26
 
