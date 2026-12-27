@@ -1695,3 +1695,29 @@ body.is-mobile .fg-stage:has(.fg-sidebar.is-open) .fg-fab { display: none; }
 .fg-labels.look-map .fg-road-label.cls-river { color: #1a73e8; }
 .fg-labels.look-map .fg-zone-label { text-shadow: 0 0 3px #fff, 0 0 6px #fff; }
 .fg-labels.look-map .fg-region-label.fg-map-label.is-political { color: #5f6368; text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 0 6px rgba(255,255,255,.95); }
+
+/* ==== phone: drawing dock and resizable sheet ==== */
+.fg-dock, .fg-sheet-handle { display: none; }
+@media (max-width: 720px) {
+  .fg-sheet-handle { display: flex; justify-content: center; padding: 2px 0 8px; margin-top: -6px; cursor: pointer; touch-action: manipulation; }
+  .fg-sheet-grip { width: 38px; height: 4px; border-radius: 3px; background: rgba(255,255,255,.28); }
+  .fg-sidebar.is-peek { max-height: 26%; }
+  .fg-sidebar.is-tall { max-height: 88%; }
+  .fg-sidebar.is-docked { max-height: none; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); overflow: visible; }
+  .fg-sidebar.is-docked > .fg-panel-header { display: none; }
+  .fg-sidebar.is-docked:not(.is-expanded) > .fg-panel-content { display: none; }
+  .fg-sidebar.is-docked.is-expanded { max-height: 50%; overflow: auto; }
+  .fg-dock { display: flex; align-items: center; gap: 6px; position: sticky; top: -8px; z-index: 3; padding-bottom: 6px; background: var(--fg-panel, rgba(10,14,24,.9)); }
+  .fg-sidebar.is-docked:not(.is-expanded) .fg-dock { padding-bottom: 0; }
+  .fg-dock-main { flex: 1; min-width: 0; }
+  .fg-dock-title { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fg-dock-icon svg { width: 15px; height: 15px; }
+  .fg-dock-status { font-size: 12px; opacity: .72; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fg-dock-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 44px; height: 44px; padding: 0 10px; border-radius: 22px; border: 1px solid var(--fg-border, rgba(255,255,255,.16)); background: rgba(255,255,255,.07); color: inherit; font-size: 13px; font-weight: 600; touch-action: manipulation; }
+  .fg-dock-btn svg { width: 18px; height: 18px; }
+  .fg-dock-btn:disabled { opacity: .35; }
+  .fg-dock-btn.is-primary { background: #f2c14e; border-color: #f2c14e; color: #1b1405; padding: 0 16px; }
+  .fg-dock-btn.is-on { background: rgba(255,255,255,.18); }
+  .fg-stage.fg-drawing .fg-timeline, .fg-stage.fg-drawing .fg-fab { display: none !important; }
+  .fg-stage.fg-drawing .fg-subtitle, .fg-stage.fg-drawing [class*="subtitle"] { display: none; }
+}

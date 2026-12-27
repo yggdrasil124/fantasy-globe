@@ -4,6 +4,19 @@ Every GitHub release explains what changed in that update. Release tags match `m
 
 **Map resources credit (applies to every release):** all planet maps, climate/geology/food layers, colour ramps, hillshades, and heightmaps shown by the plugin come from **[World Orogen](https://orogen.studio/)** (World Orogen Studio, by Robert Aguilar, GPL-3.0; free to use including commercially, credit appreciated). See [From planet to globe](./docs/PLANET-TO-GLOBE.md) for the full creation → download → upload workflow.
 
+# Fantasy Globe 0.9.0 — 2026-12-27
+
+
+- Initial mirrored release from the installed Obsidian plugin.
+
+## Attachments
+
+- `main.js` — compiled plugin bundle
+- `manifest.json` — plugin manifest (`minAppVersion: 1.7.2`)
+- `styles.css` — plugin styles
+
+See [CHANGELOG.md](https://github.com/yggdrasil124/fantasy-globe/blob/master/CHANGELOG.md) for the full version history.
+
 ## 0.7.3 — 2026-12-26
 
 - **No functional code changes from `0.7.1`.** `main.js` and `styles.css` are byte-for-byte identical; this release is a version-number alignment with the installed Obsidian plugin (`0.7.3`).
