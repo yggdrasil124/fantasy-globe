@@ -6,6 +6,19 @@ Every GitHub release explains what changed in that update. Release tags match `m
 
 Binary GitHub releases exist for every version in `versions.json`. Versions `0.2.0`–`0.8.0`, `0.10.0`, and `0.11.0` are documented from release notes only (original build files were not retained) and their changes ship cumulatively in later builds.
 
+## 0.15.0 — Book writing
+
+Update 6.
+
+- **Books and series** in the Story tab, with New book and Edit book. Renaming updates the scenes. Every view, word count and Compile follows the chosen book.
+- Scene details gain **Chapter**, **Book** and **Plot threads**.
+- **Views:** List, Corkboard (cards with summaries, drag to reorder on desktop), Outline (grouped by chapter or act) and Threads (one row per thread, one dot per scene, flags threads that appear once or look dropped).
+- **Daily word goal and streak:** tap the "words today" line to set a goal. Deleting words later does not remove the day's credit.
+- **Drafts:** save a snapshot of a scene, see its snapshots and restore one (two taps, and your current text is saved first). "Snapshot all drafts" saves every scene that changed. Snapshots live in `Story/Snapshots`.
+- Compile writes one file per book, with chapter or act headings.
+
+- **Compatibility & packaging**: `main.js` is the exact archive bundle; published with `minAppVersion` `1.7.2` for `Workspace.revealLeaf` (archive manifest listed `1.5.0`). `styles.css` reconstructed by prefix-cutting the stylesheet at this version's end (per archive notes).
+
 ## 0.14.0 — Calendars and changing things
 
 Update 5.
