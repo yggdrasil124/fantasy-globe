@@ -6,6 +6,18 @@ Every GitHub release explains what changed in that update. Release tags match `m
 
 Binary GitHub releases exist for every version in `versions.json`. Versions `0.2.0`–`0.8.0`, `0.10.0`, and `0.11.0` are documented from release notes only (original build files were not retained) and their changes ship cumulatively in later builds.
 
+## 0.17.0 — Flat map, world check and split source
+
+Update 8.
+
+- **Flat map:** the map button in the top bar shows the whole world flat, with the base map or Map look, overlays, borders, roads and places that follow the timeline year. Drag, scroll or pinch, and tap a place to open it. It is view-only.
+- **Flat map export** (PNG) in the Export dialog.
+- **Check my world** (World panel or command): finds names mentioned without a link (with a "Link it" button), links to notes that do not exist, dates that clash, lonely notes and duplicate names. "Ignore" hides an item for good. Nothing changes unless you press a button.
+- **Source split:** a separate zip splits the plugin into one file per module with a build script.
+- Known gaps: the flat map does not show disputed or merged border details, and Check my world reads `born` from the Codex, not `start_year`.
+
+- **Compatibility & packaging**: `main.js` is the exact archive bundle; published with `minAppVersion` `1.7.2` for `Workspace.revealLeaf` (archive manifest listed `1.5.0`). `styles.css` is the current archive stylesheet.
+
 ## 0.16.0 — Export and sharing
 
 Update 7.

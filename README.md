@@ -95,7 +95,8 @@ Copy `main.js`, `manifest.json`, and `styles.css` into `<your-vault>/.obsidian/p
 
 Each GitHub release tag matches the `version` in `manifest.json` (no leading `v`) and ships `main.js`, `manifest.json`, and `styles.css`, with a written explanation of what changed in that update. Obsidian Community Plugins and BRAT install from these releases.
 
-- `0.16.0` (current) — https://github.com/yggdrasil124/fantasy-globe/releases/tag/0.16.0
+- `0.17.0` (current) — https://github.com/yggdrasil124/fantasy-globe/releases/tag/0.17.0
+- `0.16.0` — https://github.com/yggdrasil124/fantasy-globe/releases/tag/0.16.0
 - `0.15.0` — https://github.com/yggdrasil124/fantasy-globe/releases/tag/0.15.0
 - `0.14.0` — https://github.com/yggdrasil124/fantasy-globe/releases/tag/0.14.0
 - `0.13.0` — https://github.com/yggdrasil124/fantasy-globe/releases/tag/0.13.0

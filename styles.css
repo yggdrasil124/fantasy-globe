@@ -1821,3 +1821,18 @@ body.is-mobile .fg-stage:has(.fg-sidebar.is-open) .fg-fab { display: none; }
 .fg-bk-views::-webkit-scrollbar { display: none; }
 .fg-bk-views .fg-chip { flex: none; padding: 5px 10px; }
 .fg-dump-modal .fg-cx-h { margin-top: 14px; }
+
+/* Flat map */
+.fg-flat { position: absolute; inset: 0; z-index: 3; background: #05070d; touch-action: none; outline: none; }
+.fg-flat-canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.fg-flat-back { position: absolute; left: 50%; bottom: 150px; transform: translateX(-50%); z-index: 1; }
+.fg-flat-zoom { position: absolute; right: 14px; bottom: 150px; display: flex; flex-direction: column; gap: 6px; z-index: 1; }
+.fg-flat-zoom button { width: 40px; height: 40px; font-size: 20px; padding: 0; }
+.fg-flat-hint { position: absolute; left: 14px; bottom: 150px; font-size: 11.5px; color: var(--text-muted); max-width: 40%; pointer-events: none; }
+.fantasy-globe-view.is-flat .fg-labels { visibility: hidden; }
+.fg-check-row { align-items: flex-start; }
+.fg-check-text { min-width: 0; overflow-wrap: anywhere; font-size: 13px; }
+.fg-check-btns { display: flex; gap: 4px; flex: none; flex-wrap: wrap; justify-content: flex-end; }
+.fg-flat-back { bottom: auto; top: 84px; left: 20px; transform: none; }
+.fg-flat-hint { display: none; }
+
