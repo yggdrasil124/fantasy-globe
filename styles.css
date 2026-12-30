@@ -1779,3 +1779,12 @@ body.is-mobile .fg-stage:has(.fg-sidebar.is-open) .fg-fab { display: none; }
 .fg-adopt-move { display: block; margin: 6px 0 10px; font-size: 12.5px; color: var(--text-muted); }
 .fg-panel-header .fg-panel-tabs .fg-panel-tab { padding-left: 6px; padding-right: 6px; font-size: 11.5px; }
 @container fgview (min-width: 721px) { .fg-sidebar { width: 344px; } }
+
+/* Calendar */
+.fg-cal { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.fg-cal-insp { width: 100%; display: flex; flex-direction: column; gap: 6px; }
+.fg-cal-day { width: 70px; }
+.fg-cal-date { font-weight: 600; }
+.fg-cal-ta { width: 100%; font-family: var(--font-monospace); font-size: 12.5px; resize: vertical; }
+.fg-cal-era { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.fg-cx-actions .is-on { border-color: var(--interactive-accent); color: var(--text-accent); }

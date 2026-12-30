@@ -6,6 +6,18 @@ Every GitHub release explains what changed in that update. Release tags match `m
 
 Binary GitHub releases exist for every version in `versions.json`. Versions `0.2.0`–`0.8.0`, `0.10.0`, and `0.11.0` are documented from release notes only (original build files were not retained) and their changes ship cumulatively in later builds.
 
+## 0.14.0 — Calendars and changing things
+
+Update 5.
+
+- **Custom calendar** (World, Calendar): months with their lengths, weekday names, moons with cycle lengths, named ages, and your own words for years after and before year 0. Years then show your way everywhere, for example "111 Age of Embers", and can be typed that way too. Two presets are included.
+- **Date check:** pick a month and day and see the weekday, the day of the year and each moon's phase for the timeline year.
+- **Borders over time:** each region has From and Until years. "Borders change in <year>" ends the old shape the year before and starts a copy from that year for you to redraw.
+- **Codex by year:** "Only this year" shows only the entries that exist at the timeline year.
+- Every year has the same length (no leap years), and events still have a year only.
+
+- **Compatibility & packaging**: `main.js` is the exact archive bundle; published with `minAppVersion` `1.7.2` for `Workspace.revealLeaf` (archive manifest listed `1.5.0`). `styles.css` reconstructed by prefix-cutting the stylesheet at this version's end (per archive notes).
+
 ## 0.13.0 — Codex
 
 Update 4.
