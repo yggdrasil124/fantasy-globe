@@ -4,12 +4,89 @@ Every GitHub release explains what changed in that update. Release tags match `m
 
 **Map resources credit (applies to every release):** all planet maps, climate/geology/food layers, colour ramps, hillshades, and heightmaps shown by the plugin come from **[World Orogen](https://orogen.studio/)** (World Orogen Studio, by Robert Aguilar, GPL-3.0; free to use including commercially, credit appreciated). See [From planet to globe](./docs/PLANET-TO-GLOBE.md) for the full creation → download → upload workflow.
 
+Binary GitHub releases exist for every version in `versions.json`. Versions `0.2.0`–`0.8.0`, `0.10.0`, and `0.11.0` are documented from release notes only (original build files were not retained) and their changes ship cumulatively in later builds.
+
+## 0.12.0 — Interface and accessibility
+
+Update 3.
+
+- **Keyboard:** arrow keys move the globe (right pans east), `+` and `-` zoom, `0` resets, `?` opens help, Escape stops the active tool or closes the panel, Ctrl or Cmd+Z undoes and Shift+Ctrl+Z or Ctrl+Y redoes. Keys are ignored while typing in a field.
+- **Help:** a help button in the top bar opens a sheet on moving around, drawing, places and travel, and safety.
+- **What's new card:** shown at the top of the World panel until you tap "Got it".
+- **Empty state:** the Edit tab explains what to do when nothing is drawn yet.
+- **Screen readers:** the panel, tabs and tool buttons have roles and labels, and the status and error messages are announced.
+- **Reduced motion:** camera moves are instant if the device asks for reduced motion.
+- **Labels:** road labels and the smallest place labels are larger on narrow screens.
+- **Setting name:** the interface theme is now called "Maps-style interface (experimental)".
+
+- **Compatibility & packaging**: `main.js` is the exact archive bundle; published with `minAppVersion` `1.7.2` for `Workspace.revealLeaf` (archive manifest listed `1.5.0`). `styles.css` reconstructed by prefix-cutting the stylesheet at this version's end (per archive notes).
+
+## 0.11.0 — Robustness and speed (notes only)
+
+Update 2. Documented from the author's release notes. The original build files were not retained, so **no separate GitHub binary release is published for `0.11.0`** — its changes are included cumulatively in `0.12.0` and later.
+
+- **Map look:** the road-map style is built at up to 2048 px using compact masks, so it is quicker and lighter on phones.
+- **Water in Map look:** choose Blue water or My colour, pick the colour straight from the map, and set the tolerance.
+- **Relief fix:** leaving Map look restored the wrong relief strength. It now returns to the original.
+- **Merged borders:** the matching distance now scales with region size, so small regions merge correctly. Tight, Normal and Wide settings are available.
+- **Labels:** colliding region names are first tightened, and only hidden if they still collide.
+- **Layout by pane width:** the phone layout is chosen from the width of the plugin pane, not the window. A narrow pane in a wide window now gets the phone layout, and widening it restores the desktop layout.
+- **Fix:** the phone dock's Undo button was being taken over by the new world Undo.
+- **Measured:** 200 borders refresh in about 52 ms in the test page.
+
+## 0.10.0 — Data safety (notes only)
+
+Update 1 of the 8-step roadmap. Documented from the author's release notes. The original build files were not retained, so **no separate GitHub binary release is published for `0.10.0`** — its changes are included cumulatively in `0.12.0` and later.
+
+- **Backups:** the world file is copied to a backups folder before it is overwritten. Automatic copies are made at most every 5 minutes (and always on the first save of a session). Separate copies are kept for conflicts, unreadable files and restores. The newest 25 automatic and 15 of each other kind are kept.
+- **Restore:** Edit, then Backups, lists the copies. Restoring needs two taps and saves your current state first.
+- **Conflicts:** if the file was changed by another device or program, a conflict backup is saved and a notice appears. If another device changed it and nothing is unsaved, the world reloads.
+- **Unreadable file:** a damaged world file is copied aside, left untouched, and the plugin starts empty with a warning.
+- **Saving:** rapid edits are combined into one write. A failed write retries up to 5 times and shows an error banner. Pending changes are written when the view closes.
+- **Undo and redo:** every change to the world can be undone (60 steps). Deleting something shows "Deleted X. Undo". Undo, Redo and Backups buttons sit at the top of the Edit tab, with commands for each.
+- **Renames and deletes:** renaming a note updates the regions, events and relations that name it. Deleting a note linked to a region warns you.
+
 ## 0.9.0 — 2026-12-27
+
+Drawing on a phone no longer fights the panel for space. No files are included for this version.
+
+- Picking a drawing tool folds the panel into one row of controls (a dock) so the whole map is free.
+- The panel closes by itself when a tool ends.
+- The sheet handle cycles through normal, tall and peek sizes.
+
+_Binary release `0.9.0` is published on GitHub; earlier auto-generated notes from the vault mirror:_
 
 - **Border editing tools**: `Merge shared borders` / `Merge shared edges` / `Merge with neighbours` (with `Every region draws its own full outline.` / `Keep both lines`), `Mark disputed stretch` (start/end tap flow), and `Erase` / `Tap a broken stretch to fix it`.
 - **Drawing & placement UX**: clearer prompts and controls (`Tap the map to drop points`, `Draw road`, `Drag a dot to move it`, `Point selected`, `Cancel start`, `Stop drawing`, `Resize panel`, `Options`).
 - **Bundle/style delta vs `0.7.3`**: `main.js` +19,207 bytes, `styles.css` +2,220 bytes; no removed UI labels detected.
 - **Manifest**: `version` `0.7.3` → `0.9.0`; published with `minAppVersion: 1.7.2` for `Workspace.revealLeaf`.
+
+## 0.2.0-0.8.0 — Brain dump, story, regions, looks and roads (grouped, notes only)
+
+These versions were delivered one after another during the first stage of work. The individual files were not kept, so they are described together, in the order they were built. **No separate binary releases are published for these versions**; their work is represented in later builds (`0.3.3`, `0.7.x`, `0.9.0`).
+
+**Capture and notes**
+- Brain dump v2: quick capture with kind chips, bulk sort of the inbox, voice dictation, and dropdowns for Place and Plot that link to existing notes.
+- Import and organize: bring in existing notes and sort them into the world folders, with undo.
+- Pins and regions can be linked to notes. Brain dump choices are remembered after edits.
+- A collapsible top bar and compact tabs.
+
+**Story**
+- Story tab: scenes, structure templates (three-act, hero's journey, story circle, kishotenketsu), writing goal, and Compile to a manuscript note.
+
+**Regions and borders**
+- Region hierarchy and special regions (co-rule, shared, neutral ground, demilitarized zone, disputed, conflict).
+- Organic borders that follow coasts, a Hug map mode that also follows existing borders, and a Reshape tool.
+- Merged shared borders: where two regions touch, one line is drawn. Disputed stretches can be marked and drawn broken.
+
+**Map looks and movement**
+- Satellite, political and flat Map look (land, water, roads, borders only).
+- Google-Maps-style panning and zooming, label declutter, and names with a soft halo instead of boxes.
+- Smooth fading as you zoom, so roads and places ease in.
+
+**Places, roads and directions**
+- Place sizes (capital, city, town, village, hamlet) that appear as you zoom in.
+- Roads, rivers and paths drawn from routes, and A to B directions along them.
 
 ## 0.7.3 — 2026-12-26
 

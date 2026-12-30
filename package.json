@@ -1,6 +1,6 @@
 {
   "name": "fantasy-globe",
-  "version": "0.9.0",
+  "version": "0.12.0",
   "description": "Offline 3D fantasy world globe for Obsidian",
   "main": "main.js",
   "scripts": {
