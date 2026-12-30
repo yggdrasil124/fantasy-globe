@@ -6,6 +6,22 @@ Every GitHub release explains what changed in that update. Release tags match `m
 
 Binary GitHub releases exist for every version in `versions.json`. Versions `0.2.0`–`0.8.0`, `0.10.0`, and `0.11.0` are documented from release notes only (original build files were not retained) and their changes ship cumulatively in later builds.
 
+## 0.13.0 — Codex
+
+Update 4.
+
+- New **Codex** tab for characters, factions, species, religions, items and languages. Search, filter by kind and open any entry in place.
+- Each kind has its own fields (for example a character's role, species, faction, home and birth and death years). Edits write to the note's properties. Fields that point to a place or another entry are saved as links, so they survive renames.
+- New entries need only a name, and get a template with headings for that kind.
+- **Relationships** ("ally of", "enemy of", "serves" or your own wording), with the reverse shown on the other entry and a list of notes that mention the entry.
+- **Who lives here:** a place or region lists the entries based there, and characters reached through their faction.
+- **Adopt my notes:** pick a kind for each existing note (guessed from folder, tags and name). Optionally move them into the Codex folders. Links keep working.
+- Notes already marked `wb_kind: character` appear automatically.
+- Commands: Open the Codex, New Codex entry, Adopt notes into the Codex.
+- The desktop side panel is wider so all tabs fit.
+
+- **Compatibility & packaging**: `main.js` is the exact archive bundle; published with `minAppVersion` `1.7.2` for `Workspace.revealLeaf` (archive manifest listed `1.5.0`). `styles.css` reconstructed by prefix-cutting the stylesheet at this version's end (per archive notes).
+
 ## 0.12.0 — Interface and accessibility
 
 Update 3.
