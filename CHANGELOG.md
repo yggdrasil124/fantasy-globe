@@ -6,6 +6,19 @@ Every GitHub release explains what changed in that update. Release tags match `m
 
 Binary GitHub releases exist for every version in `versions.json`. Versions `0.2.0`–`0.8.0`, `0.10.0`, and `0.11.0` are documented from release notes only (original build files were not retained) and their changes ship cumulatively in later builds.
 
+## 0.16.0 — Export and sharing
+
+Update 7.
+
+- **Export dialog** (World, Export, or the command "Export and share"). Files go to an Exports folder in the world.
+- **Book:** Word (.docx), e-book (.epub) or PDF in manuscript style, with chapter headings and scene breaks. Comments in notes are left out.
+- **Map:** the current globe view as a PNG or PDF, at screen size or twice that, with or without names.
+- **Read-only atlas:** one web page with the map, places, regions, Codex entries, relationships and timeline, plus search. It works on a phone and needs no internet.
+- **Spoiler flags:** tick "Spoiler: keep out of shared atlas" on a Codex entry, place or region. Flagged items stay out unless you include spoilers. The atlas can also stop at a chosen year.
+- The PDF manuscript uses Courier with plain Latin characters. Use Word or e-book for other scripts.
+
+- **Compatibility & packaging**: `main.js` is the exact archive bundle; published with `minAppVersion` `1.7.2` for `Workspace.revealLeaf` (archive manifest listed `1.5.0`). `styles.css` reconstructed by prefix-cutting the stylesheet at this version's end (per archive notes).
+
 ## 0.15.0 — Book writing
 
 Update 6.

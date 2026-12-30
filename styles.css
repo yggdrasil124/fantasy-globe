@@ -1820,3 +1820,4 @@ body.is-mobile .fg-stage:has(.fg-sidebar.is-open) .fg-fab { display: none; }
 .fg-bk-views { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
 .fg-bk-views::-webkit-scrollbar { display: none; }
 .fg-bk-views .fg-chip { flex: none; padding: 5px 10px; }
+.fg-dump-modal .fg-cx-h { margin-top: 14px; }
