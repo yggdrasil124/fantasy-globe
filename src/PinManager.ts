@@ -61,7 +61,7 @@ export class PinManager {
       const cache = this.app.metadataCache.getFileCache(file);
       if (!cache) continue;
 
-      const frontmatter = (cache.frontmatter ?? {}) as Frontmatter;
+      const frontmatter = (cache.frontmatter ?? {});
       if (!hasTag(cache, frontmatter, tag)) continue;
 
       const pin = this.readPin(file, frontmatter, cache);
@@ -104,7 +104,7 @@ export class PinManager {
       file,
       title: stringOr(frontmatter.title, file.basename),
       lat: hasCoords ? lat : null,
-      lon: hasCoords ? normalizeLongitude(lon as number) : null,
+      lon: hasCoords && lon !== null ? normalizeLongitude(lon) : null,
       type: stringOr(frontmatter.type ?? frontmatter.wb_kind, this.settings.defaultPinType),
       color: stringOr(frontmatter.color, this.settings.defaultColor),
       faction: optionalString(frontmatter.faction),

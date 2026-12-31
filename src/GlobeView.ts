@@ -25,6 +25,7 @@ import {
   type BorderDraft,
   type PinDraft,
   type RouteDraft,
+  TextPromptModal,
 } from "./Modals";
 import { PinLayer } from "./PinLayer";
 import { PinManager } from "./PinManager";
@@ -445,6 +446,7 @@ export class GlobeView extends ItemView {
 
     sidebar.empty();
     sidebar.classList.toggle("is-open", this.panelOpen);
+    this.stageEl?.classList.toggle("fg-sidebar-open", this.panelOpen);
     this.layersButton?.classList.toggle("is-active", this.panelOpen && this.panelMode === "layers");
     this.legendButton?.classList.toggle("is-active", this.panelOpen && this.panelMode === "legend");
     this.editButton?.classList.toggle("is-active", this.panelOpen && this.panelMode === "edit");
@@ -1123,7 +1125,7 @@ export class GlobeView extends ItemView {
           const row = parent.createDiv({ cls: "fg-edit-row" });
           const label = row.createDiv({ cls: "fg-edit-label" });
           label.createSpan({ text: n.title });
-          const fm = this.app.metadataCache.getFileCache(n.file)?.frontmatter as Record<string, unknown> | undefined;
+          const fm = this.app.metadataCache.getFileCache(n.file)?.frontmatter;
           const available = fm?.available !== false;
           const usedBy = typeof fm?.used_by === "string" ? fm.used_by : "";
           label.createSpan({ cls: "fg-edit-meta", text: available ? "available" : `used${usedBy ? ` by ${usedBy}` : ""}` });
@@ -1242,7 +1244,7 @@ export class GlobeView extends ItemView {
     const folder = world.worldbuildingFolder;
     const files = this.app.vault.getMarkdownFiles().filter((f) => f.path === folder || f.path.startsWith(folder + "/"));
     const seeds = files.filter((f) => {
-      const fm = this.app.metadataCache.getFileCache(f)?.frontmatter as Record<string, unknown> | undefined;
+      const fm = this.app.metadataCache.getFileCache(f)?.frontmatter;
       return fm?.status === "seed";
     });
     if (!seeds.length) { new Notice("No seed notes found."); return; }
@@ -1323,16 +1325,21 @@ export class GlobeView extends ItemView {
     const world = this.world; if (!world) return;
     const folder = world.worldbuildingFolder;
     const files = this.app.vault.getMarkdownFiles().filter((f) => f.path.startsWith(folder + "/"));
-    // simple prompt via NameModal pattern: reuse NameModal? no, create quick modal inline
     const names = files.map((f) => f.basename).sort();
-    const pick = window.prompt(`Type note name to link to ${target.name}:\n` + names.slice(0,30).join(", ") + (names.length>30?"…":""));
-    if (!pick) return;
-    const file = files.find((f) => f.basename.toLowerCase() === pick.toLowerCase());
-    if (!file) { new Notice("Note not found."); return; }
-    void this.app.fileManager.processFrontMatter(file, (fm: Record<string, unknown>) => {
-      if (target.kind === "border") fm.region = target.name;
-      else fm.linked_pin = `[[${target.name}]]`;
-    }).then(() => { new Notice(`Linked ${file.basename} to ${target.name}`); this.pinManager?.refreshSoon(); this.renderPanel(); });
+    new TextPromptModal(this.app, {
+      title: `Link a note to ${target.name}`,
+      label: "Note name",
+      placeholder: names[0] ?? "Note name",
+      description: names.slice(0, 30).join(", ") + (names.length > 30 ? "…" : ""),
+      submitLabel: "Link",
+    }, (pick) => {
+      const file = files.find((f) => f.basename.toLowerCase() === pick.toLowerCase());
+      if (!file) { new Notice("Note not found."); return; }
+      void this.app.fileManager.processFrontMatter(file, (fm: Record<string, unknown>) => {
+        if (target.kind === "border") fm.region = target.name;
+        else fm.linked_pin = `[[${target.name}]]`;
+      }).then(() => { new Notice(`Linked ${file.basename} to ${target.name}`); this.pinManager?.refreshSoon(); this.renderPanel(); });
+    }).open();
   }
 
   private showRandomSpark(parent: HTMLElement): void {
@@ -1344,11 +1351,16 @@ export class GlobeView extends ItemView {
     const box = parent.createDiv({ cls: "fg-note" });
     box.setText(`How do "${a.title}" (${a.wbKind||a.type}) and "${b.title}" (${b.wbKind||b.type}) connect?`);
     this.actionButton(box, "Jot connection", "pen-line", true, () => {
-      const text = window.prompt(`Connection between ${a.title} and ${b.title}:`);
-      if (!text) return;
-      this.worldData.relations = [...(this.worldData.relations ?? []), { id: newGlobeId("rel"), from: a.title, to: b.title, kind: "other", notes: text }];
-      void this.persistWorldData();
-      new Notice("Connection saved to globe-data.json relations.");
+      new TextPromptModal(this.app, {
+        title: "Jot connection",
+        label: `Connection between ${a.title} and ${b.title}`,
+        placeholder: "Describe the connection",
+        submitLabel: "Save",
+      }, (text) => {
+        this.worldData.relations = [...(this.worldData.relations ?? []), { id: newGlobeId("rel"), from: a.title, to: b.title, kind: "other", notes: text }];
+        void this.persistWorldData();
+        new Notice("Connection saved to globe-data.json relations.");
+      }).open();
     });
   }
 
@@ -1363,7 +1375,7 @@ export class GlobeView extends ItemView {
     box.createDiv({ cls: "fg-legend-index-heading", text: "Where was I?" });
     for (const f of recent) {
       const row = box.createDiv({ cls: "fg-edit-row" });
-      const fm = this.app.metadataCache.getFileCache(f)?.frontmatter as Record<string, unknown> | undefined;
+      const fm = this.app.metadataCache.getFileCache(f)?.frontmatter;
       const label = row.createDiv({ cls: "fg-edit-label" });
       label.createSpan({ text: f.basename });
       label.createSpan({ cls: "fg-edit-meta", text: String(fm?.wb_kind ?? fm?.type ?? "note") });

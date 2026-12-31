@@ -210,6 +210,59 @@ export class BorderEditorModal extends Modal {
   }
 }
 
+export interface TextPromptOptions {
+  title: string;
+  label: string;
+  placeholder?: string;
+  description?: string;
+  initialValue?: string;
+  submitLabel?: string;
+}
+
+export class TextPromptModal extends Modal {
+  private value = "";
+
+  constructor(
+    app: App,
+    private readonly opts: TextPromptOptions,
+    private readonly onSubmit: (value: string) => void,
+  ) {
+    super(app);
+    this.value = opts.initialValue ?? "";
+  }
+
+  onOpen(): void {
+    const { contentEl } = this;
+    contentEl.empty();
+    contentEl.addClass("fg-pin-modal");
+    this.titleEl.setText(this.opts.title);
+    if (this.opts.description) {
+      contentEl.createEl("p", { cls: "fg-settings-description", text: this.opts.description });
+    }
+    new Setting(contentEl).setName(this.opts.label).addText((text) => {
+      text
+        .setPlaceholder(this.opts.placeholder ?? "")
+        .setValue(this.value)
+        .onChange((v) => {
+          this.value = v;
+        });
+      window.setTimeout(() => text.inputEl.focus(), 0);
+    });
+    new Setting(contentEl)
+      .addButton((btn) => btn.setButtonText(this.opts.submitLabel ?? "Save").setCta().onClick(() => {
+        const trimmed = this.value.trim();
+        if (!trimmed) return;
+        this.close();
+        this.onSubmit(trimmed);
+      }))
+      .addButton((btn) => btn.setButtonText("Cancel").onClick(() => this.close()));
+  }
+
+  onClose(): void {
+    this.contentEl.empty();
+  }
+}
+
 export class NameModal extends Modal {
   private value: string;
 

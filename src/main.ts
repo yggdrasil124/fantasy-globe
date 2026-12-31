@@ -25,7 +25,7 @@ export default class FantasyGlobePlugin extends Plugin {
     });
 
     this.addCommand({
-      id: "open-fantasy-globe",
+      id: "open-globe",
       name: "Open globe",
       callback: () => {
         void this.activateView();
@@ -71,7 +71,7 @@ export default class FantasyGlobePlugin extends Plugin {
         const files = this.app.vault.getMarkdownFiles().filter((f) => f.path === folder || f.path.startsWith(folder + "/"));
         const seeds: TFile[] = [];
         for (const f of files) {
-          const fm = this.app.metadataCache.getFileCache(f)?.frontmatter as Record<string, unknown> | undefined;
+          const fm = this.app.metadataCache.getFileCache(f)?.frontmatter;
           if (fm?.status === "seed") seeds.push(f);
         }
         if (!seeds.length) { new Notice("No seed notes found in this world's worldbuilding folder."); return; }
