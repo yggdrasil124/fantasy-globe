@@ -6,6 +6,13 @@ Every GitHub release explains what changed in that update. Release tags match `m
 
 Binary GitHub releases exist for every version in `versions.json`. Versions `0.2.0`–`0.8.0`, `0.10.0`, and `0.11.0` are documented from release notes only (original build files were not retained) and their changes ship cumulatively in later builds.
 
+## 0.18.0 — 2026-12-31
+
+- More menu in the top bar (Map key, Timeline, Pin labels, Flat map, Reset view, Help and shortcuts, Settings) with better mobile layout.
+- Flat map: removed redundant "Back to globe" button/viewing-only hint; use Flat map entry in More or Escape.
+- Disputed/overlap lines: quieter dashed styling and lighter hatching.
+- Territory names: fade in/out with zoom (including overlap/zone/glow names), sized to fit territory shape, long names may wrap.
+
 ## 0.17.0 — Flat map, world check and split source
 
 Update 8.
